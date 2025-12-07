@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sürpriz!</title>
+    <style>
+        /* Genel Sayfa Ayarları */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            background-color: #ff9a9e;
+            background-image: linear-gradient(to top, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            overflow: hidden; /* Taşmayı engelle */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Yazı Stili */
+        .message-container {
+            text-align: center;
+            z-index: 10; /* Kalplerin önünde dursun */
+            background: rgba(255, 255, 255, 0.3);
+            padding: 20px 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+            animation: pulse 2s infinite;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 3rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            font-family: 'Brush Script MT', cursive; /* El yazısı görünümü */
+        }
+
+        p {
+            color: #555;
+            font-size: 1.5rem;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        /* Kalp Animasyonu */
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            background-color: transparent;
+            font-size: 2rem;
+            animation: floatUp 5s linear infinite;
+            opacity: 0;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-110vh) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Yazının hafifçe büyüüp küçülmesi için animasyon */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="message-container">
+        <h1>İyi ki Varsın</h1>
+        <p>Bli ❤️</p>
+    </div>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️'; // İstersen burayı 💖 veya 🌸 yapabilirsin
+            
+            // Rastgele pozisyon (ekranın solu ile sağı arasında)
+            heart.style.left = Math.random() * 100 + "vw";
+            
+            // Rastgele animasyon süresi (3 ile 7 saniye arası)
+            heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+            
+            // Rastgele boyut
+            heart.style.fontSize = Math.random() * 20 + 20 + "px";
+
+            document.body.appendChild(heart);
+
+            // 5 saniye sonra kalbi sil (performans için)
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        // Her 300 milisaniyede bir kalp üret
+        setInterval(createHeart, 300);
+    </script>
+
+</body>
+</html>
